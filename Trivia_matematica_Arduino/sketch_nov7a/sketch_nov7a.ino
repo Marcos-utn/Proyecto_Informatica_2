@@ -78,18 +78,18 @@ int lectura(int fila){
   
   digitalWrite(general.pin_ida+fila,LOW);
   if(digitalRead(general.pin_vuelta)==LOW){
-   dato=(4*fila)+1; 
+   dato=(3*fila)+1; 
   }
   else if(digitalRead(general.pin_vuelta+1)==LOW){
-   dato=(4*fila)+2; 
+   dato=(3*fila)+2; 
   }
   
   else if(digitalRead(general.pin_vuelta+2)==LOW){
-   dato=(4*fila)+3; 
+   dato=(3*fila)+3; 
   }
   
   else if(digitalRead(general.pin_vuelta+3)==LOW){
-   dato=(4*fila)+4; 
+   dato=(fila)+13; 
   }
 digitalWrite(general.pin_ida+fila,HIGH);
   
