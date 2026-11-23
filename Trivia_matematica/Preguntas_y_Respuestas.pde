@@ -85,15 +85,14 @@ if(contes==14){
 
 }
     
-    if(general.res==general.contescomple){
+    if(general.res==general.contescomple){ //Respuesta correcta
       
-        text("correcto",20,200);
+       
         
-      general.res=1;
-        general.a=1;
-      general.b=1;
+      
     general.estado=3;
     general.antescoma=1;
+    inicio=crearnodo(general.a,general.b,general.res,inicio);
    
     
   }
@@ -109,21 +108,28 @@ if(contes==14){
 void espera(){
    int contes=0;
   
-  
+   text("correcto",20,200);
+   text("Precione 16 para continuar",20,260);
+   text("Precione 13 para guardar",20,320);
   
     contes=recibimiento();
+    
     if(contes==16){
-    general.estado=1;
-  general.progreso=general.progreso+1;  
+      general.estado=1;
+     
+    
     }
-  
-  
- 
+     else if(contes==13){
+       
+       
+       
+       guardar(general.etapa,inicio);
+    }
   
 }
 
 
-void mostrar(float contes){
+void mostrar(float contes){    //muestra los resultados
  
   switch(general.estado){
      case 1: 
@@ -132,7 +138,8 @@ void mostrar(float contes){
      case 2: 
    
    
-   
+   text("pregunta:",20,60);
+   text(general.etapa,270,60);
     text(int(general.a),300,200);
     text(int(general.b),300,250);
     if(general.seccion==2){

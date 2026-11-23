@@ -1,7 +1,11 @@
 import processing.serial.*;//libreria
+import java.io.*;
 
-Serial puerto;//crea un objeto de comunicacion¿
+processing.serial.Serial puerto;//crea un objeto de comunicacion¿
 
+
+
+String nombreracha = "racha.txt"; //nombre del guardado y cargado
 
 class historial{
   
@@ -10,21 +14,22 @@ class historial{
   float resultado;
   
   
-historial siguiente;
+  historial siguiente;
 
 }
-historial inicio = null;
+
+  historial inicio = null;
 
 class gene{
  
- int  etapa=0,estado=1,progreso=1,seccion=1,escricoma=0,antescoma=1,opcion=0;
- int precontes[] = new int[3];
- float a,b,res,contescomple=0;  
-
+   int  etapa=0,estado=1,progreso=1,seccion=1,escricoma=0,antescoma=1,opcion=0;
+   int precontes[] = new int[3];
+   float res,contescomple=0;  
+    int a,b;
     
 }
 //declaracion global
-gene general = new gene();
+    gene general = new gene();
 
 
 //declaracion de funciones
@@ -33,14 +38,14 @@ gene general = new gene();
 
 
 void setup(){
- size(640,460);
-  frameRate(60);
+   size(1024,460);
+   frameRate(60);
     
-  background(255,255,255);
+   background(255,255,255);
   
   
   
-  puerto = new Serial(this, "COM5", 9600); 
+   puerto = new processing.serial.Serial(this, "COM5", 9600); 
   
   
 }
@@ -50,9 +55,9 @@ void setup(){
 void draw(){
    
   
-  int contes;  
-   textSize(60);
-  fill(0); 
+ int contes;  
+ textSize(60);
+ fill(0); 
   
   switch(general.opcion){
     case 0:
@@ -60,41 +65,54 @@ void draw(){
     text("1-Nueva partida",20,120);
     text("2-Cargar partida",20,180);
     general.opcion=recibimiento();
-    text(general.opcion,20,230);
+  
     
     break;
     
-  case 1:
+    case 1:    //juego
   
-  switch(general.estado){
+      switch(general.estado){
    
-  case 1:
-  general.contescomple=0;
-  pregunta();
+        case 1:
+        general.contescomple=0;
+        pregunta();
  
   
-  break;
+        break;
   
-  case 2:
-  contes=0;
-  mostrar(general.contescomple);
-  
-  
-  Respuesta(contes);
-  
-  break;
+        case 2:
+        contes=0;
+        mostrar(general.contescomple);
   
   
-  case 3:
+        Respuesta(contes);
+  
+        break;
+  
+  
+        case 3:
  
-  espera();
+        espera();
  
-  break;
+        break;
+        default:
   
-  default:
   
-  break;
+        break;
+  
+
   }
+  break;    //fin del juego
+  case 2:
+  
+  
+  inicio=cargar();
+  general.opcion=1;
+  general.estado=1;
+  
+  
+  
+  
   break;
   default:
   break;

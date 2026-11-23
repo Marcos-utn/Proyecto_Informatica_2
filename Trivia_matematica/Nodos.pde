@@ -1,11 +1,11 @@
-void crearnodo(int a,int b,float result){
+historial crearnodo(int a,int b,float result,historial comienzo){
   historial nuevo =new historial();
-  historial temp =inicio;
+  historial temp =comienzo;
   nuevo.valor_1=a;
   nuevo.valor_2=b;
   nuevo.resultado=result;
-  if(inicio==null){
-  inicio=nuevo;
+  if(comienzo==null){
+  comienzo=nuevo;
   nuevo.siguiente=null;
   }
   else{
@@ -16,4 +16,5 @@ void crearnodo(int a,int b,float result){
     nuevo.siguiente=null;
   
 }
+return(comienzo);
 }
