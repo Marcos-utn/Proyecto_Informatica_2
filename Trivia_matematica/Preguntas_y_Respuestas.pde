@@ -92,7 +92,7 @@ if(contes==14){
       
     general.estado=3;
     general.antescoma=1;
-    inicio=crearnodo(general.a,general.b,general.res,inicio);
+    inicio=crearnodo_nuevo_inicio(general.a,general.b,general.res,inicio);
    
     
   }
@@ -108,11 +108,14 @@ if(contes==14){
 void espera(){
    int contes=0;
   
-   text("correcto",20,200);
-   text("Precione 16 para continuar",20,260);
-   text("Precione 13 para guardar",20,320);
+   text("correcto",20,60);
+   text("Precione 16 para continuar",20,120);
+   text("Precione 15 ver historial",20,180);
+   text("Precione 13 para guardar",20,240);
   
     contes=recibimiento();
+    
+    pagina_historial=0;//nesesario para listas
     
     if(contes==16){
       general.estado=1;
@@ -128,7 +131,10 @@ void espera(){
        general.estado=1;
        general.etapa=0;
     }
-  
+  else if(contes==15){
+   general.estado=5; 
+    
+  }
 }
 
 

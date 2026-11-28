@@ -36,7 +36,7 @@ class gene{
 
 
 //Variables extras
-int pagina=0;//para las paginas del historial
+int pagina_historial=0;//para las paginas del historial
 
 void setup(){
    size(1024,460);
@@ -99,6 +99,9 @@ void draw(){
         break;
         case 4:
         historico_preguntas();
+        break;
+        case 5:
+        mostrar_lista(inicio);
         break;
         default:
   

@@ -45,28 +45,30 @@ void mostrar_historico(){
   int fila=0,recibi,repeticion;
   historico = createReader(nombrehistorial);
   
+  
+  
   recibi=recibimiento();
     
     
       
   if(recibi==1){
       general.opcion=0;
-      pagina=0;
+      pagina_historial=0;
     }  
   
   if(recibi==2){
     fila=0;
-    pagina=pagina+10;
+    pagina_historial=pagina_historial+10;
     }
-    if(recibi==3&&pagina>=10){
+    if(recibi==3&&pagina_historial>=10){
     fila=0;
-    pagina=pagina-10;
+    pagina_historial=pagina_historial-10;
     }
     
     
   
   try{
-    for(repeticion=0;repeticion<pagina;repeticion++){
+    for(repeticion=0;repeticion<pagina_historial;repeticion++){
       temporal=historico.readLine();
       
     }
@@ -80,7 +82,7 @@ void mostrar_historico(){
   text("1-volver",450,60);
   text("2-siguientes pagina",450,110);
   text("3-anterior pagina",450,160);
-  text((pagina/10)+1,900,420);
+  text((pagina_historial/10)+1,900,420);
   fila=10;
   historico.close();
   }
