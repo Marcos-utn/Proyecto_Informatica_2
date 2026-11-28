@@ -31,7 +31,7 @@ void pregunta(){                                        //pregunta
   }
  general.etapa=general.etapa+1;
   
-  general.estado=2;
+  general.estado=4;
   
 }
 
@@ -124,6 +124,9 @@ void espera(){
        
        
        guardar(general.etapa,inicio);
+       general.opcion=0;
+       general.estado=1;
+       general.etapa=0;
     }
   
 }

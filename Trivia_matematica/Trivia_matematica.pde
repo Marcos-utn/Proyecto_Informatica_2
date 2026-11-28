@@ -1,4 +1,4 @@
-import processing.serial.*;//libreria
+ import processing.serial.*;//libreria
 import java.io.*;
 
 processing.serial.Serial puerto;//crea un objeto de comunicacion¿
@@ -6,7 +6,7 @@ processing.serial.Serial puerto;//crea un objeto de comunicacion¿
 
 
 String nombreracha = "racha.txt"; //nombre del guardado y cargado
-
+String nombrehistorial = "historico.txt";
 class historial{
   
   int valor_1;
@@ -35,7 +35,8 @@ class gene{
 //declaracion de funciones
 
 
-
+//Variables extras
+int pagina=0;//para las paginas del historial
 
 void setup(){
    size(1024,460);
@@ -53,7 +54,7 @@ void setup(){
 
 
 void draw(){
-   
+ background(255);  
   
  int contes;  
  textSize(60);
@@ -64,6 +65,7 @@ void draw(){
     text("Trivia matematica",20,60);
     text("1-Nueva partida",20,120);
     text("2-Cargar partida",20,180);
+    text("3-Mostrar historial de preguntas",20,240);
     general.opcion=recibimiento();
   
     
@@ -95,6 +97,9 @@ void draw(){
         espera();
  
         break;
+        case 4:
+        historico_preguntas();
+        break;
         default:
   
   
@@ -114,7 +119,11 @@ void draw(){
   
   
   break;
+  case 3:
+   mostrar_historico(); 
+  break;
   default:
+  general.opcion=0;
   break;
 }
   
