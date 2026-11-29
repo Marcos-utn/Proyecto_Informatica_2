@@ -1,4 +1,4 @@
-void guardar(int etapa,historial start){
+void guardar(int etapa,historial start){//guarda la lista de preguntas respondidas en esta partida
   
   
    PrintWriter racha;
@@ -15,7 +15,7 @@ void guardar(int etapa,historial start){
   racha.flush();
   racha.close();
 }
-historial cargar(){
+historial cargar(){//carga la lista de preguntas de la partida actual
   
   BufferedReader racha;
   

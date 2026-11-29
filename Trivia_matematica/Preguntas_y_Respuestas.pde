@@ -58,15 +58,7 @@ void Respuesta(int contes){          //respuesta
     
     contes=recibimiento();
     
-    if(contes==15){
-    if(general.escricoma==0){  
-    general.escricoma=1;
-    }
-    else if(general.escricoma==1){
-    general.escricoma=0;
-    }
-    }
-    if(general.escricoma==0){
+    
     if(contes<=9&&contes!=0){
       general.contescomple=general.contescomple*10; 
      general.contescomple=general.contescomple+contes; 
@@ -84,23 +76,8 @@ else if(contes==11){
   general.contescomple=general.contescomple*10;
    
 }
-}else {                                          //antes de la coma
-  if(contes<=9&&contes!=0&&general.antescoma<=3){
-       
-     general.contescomple=general.contescomple+contes*pow(0.1,general.antescoma); 
-   general.precontes[general.antescoma-1]=contes;
-   general.antescoma=general.antescoma+1;
-  
-}
-if(contes==14){
-       general.antescoma=general.antescoma-1;
-     general.contescomple=general.contescomple-general.precontes[general.antescoma-1]*pow(0.1,general.antescoma); 
-   
-  
-}
 
-}
-    
+   
     if(general.res==general.contescomple){ //Respuesta correcta
       
        

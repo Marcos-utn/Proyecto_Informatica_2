@@ -1,4 +1,4 @@
-void mostrar_lista(historial start){
+void mostrar_lista(historial start){//muestra la lista de preguntas de la partida actual
   int repeticion,contes=0,fila=0;
   contes=recibimiento();
   

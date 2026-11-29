@@ -1,4 +1,4 @@
-int recibimiento() {
+int recibimiento() {//recibe el valor enviado por el arduino
     int valor=0;
   String dato = puerto.readStringUntil('\n');
 
@@ -12,4 +12,18 @@ int recibimiento() {
   }
   
   return(valor);
+}
+void envio(int valor){//envia el estado actual del programa
+  
+  
+  
+ if(valor != ultimoenviado) {
+
+    puerto.write(valor);
+    ultimoenviado = valor;
+
+  }
+  
+  
+  
 }

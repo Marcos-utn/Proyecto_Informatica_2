@@ -32,23 +32,31 @@ void setup()
   	pinMode(general.pin_ida+3, OUTPUT);
  		digitalWrite(general.pin_ida+3, HIGH); 
  
+  pinMode(10,OUTPUT);
+  pinMode(11,OUTPUT);
+  pinMode(12,OUTPUT);  
   
   
+
+
 } 
 
 
 int fila=0;
-
-
+int estado=1;
+long int tiempo=0;
+int actual=1;
 
 void loop()
 {
   
   int dato=0;
+  int datopro=0;
   
   dato=lectura(fila);
   
   
+
   if(dato!=0){
     Serial.println(dato);
     do{
@@ -56,22 +64,88 @@ void loop()
     }
     while(dato!=0);
   }
+
   
   fila=fila+1;
   if(fila>=4){
     fila=0;
   }
-  
-  
-  
-  
-  
-  
-  
-  
-  
-}
 
+
+  if (Serial.available() > 0) {
+
+    datopro = Serial.read();
+  digitalWrite(10,LOW);
+  digitalWrite(11,LOW);
+  digitalWrite(12,LOW);
+  tiempo=0;
+  }
+
+  if(datopro==21){
+    estado=1;
+
+  }else if(datopro==22){
+    estado=2;
+    
+  }else if(datopro==23){
+    estado=3;
+    
+  }else if(datopro==24){
+    estado=4;
+    
+  }
+  
+  if(estado==1){
+    digitalWrite(10,HIGH);
+  digitalWrite(11,HIGH);
+  digitalWrite(12,HIGH);
+
+  actual=21;
+  }else if(estado==2){
+
+    if(millis()>tiempo){
+    digitalWrite(10,LOW);
+      digitalWrite(11,LOW);
+      digitalWrite(12,LOW);
+      
+      tiempo=millis()+4000;
+    }else if(millis()>tiempo-1000){
+      digitalWrite(12,HIGH);
+      
+
+    }else if(millis()>tiempo-2000){
+      digitalWrite(11,HIGH);
+  }else if(millis()>tiempo-3000){
+      digitalWrite(10,HIGH);
+  }
+  actual=22;
+  }else if(estado==3){
+    if(millis()>tiempo){
+      digitalWrite(10,LOW);
+      digitalWrite(11,LOW);
+      digitalWrite(12,LOW);
+      tiempo=millis()+2000;
+    }else if(millis()>tiempo-1000){
+      digitalWrite(10,HIGH);
+      digitalWrite(11,HIGH);
+      digitalWrite(12,HIGH);
+    }
+    
+  actual=23;
+  }else if(estado==4){
+    if(millis()>tiempo){
+      digitalWrite(10,LOW);
+      digitalWrite(11,LOW);
+      digitalWrite(12,LOW);
+      tiempo=millis()+4000;
+    }else if(millis()>tiempo-2000){
+      digitalWrite(10,HIGH);
+      digitalWrite(11,HIGH);
+      digitalWrite(12,HIGH);
+    }
+  actual=24;
+  }
+}
 
 int lectura(int fila){
  	int dato=0;

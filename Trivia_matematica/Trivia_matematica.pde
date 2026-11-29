@@ -51,7 +51,7 @@ float gravedad;
 //Variables extras
 int pagina_historial=0;//para las paginas del historial
 
-
+int ultimoenviado=-1;
 
 
 
@@ -88,7 +88,7 @@ void setup(){
   
   
 }
-
+int t=0;
 
 
 void draw(){
@@ -99,41 +99,23 @@ void draw(){
  fill(0); 
  
  
- 
- //prueba
 
  
  
- //fin
  
  
  
  
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-  
   switch(general.opcion){
     case 0:
     text("Trivia matematica",20,60);
     text("1-Nueva partida",20,120);
     text("2-Cargar partida",20,180);
     text("3-Mostrar historial de preguntas",20,240);
+    
     general.opcion=recibimiento();
+    
+      envio(21);
   
     
     break;
@@ -153,22 +135,26 @@ void draw(){
         contes=0;
         mostrar(general.contescomple);
   
-  
+        envio(22);
         Respuesta(contes);
   
         break;
   
   
         case 3:
- 
+       envio(23);
         espera();
  
         break;
         case 4:
+        
         historico_preguntas();
+        
         break;
+        
         case 5:
         mostrar_lista(inicio);
+        envio(24);
         break;
         default:
   
@@ -190,7 +176,8 @@ void draw(){
   
   break;
   case 3:
-   mostrar_historico(); 
+   mostrar_historico();
+   envio(24);
   break;
   default:
   general.opcion=0;
