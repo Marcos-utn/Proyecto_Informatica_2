@@ -28,15 +28,39 @@ class gene{
     int a,b;
     
 }
+class movi{
+  
+  float x;
+float y;
+
+float velocidadX;
+float velocidadY;
+
+float gravedad;
+  
+}
 //declaracion global
     gene general = new gene();
-
-
+    movi movimiento_a = new movi(); 
+    movi movimiento_b = new movi();
+    
+    
 //declaracion de funciones
 
 
 //Variables extras
 int pagina_historial=0;//para las paginas del historial
+
+
+
+
+
+
+
+
+
+
+
 
 void setup(){
    size(1024,460);
@@ -47,6 +71,20 @@ void setup(){
   
   
    puerto = new processing.serial.Serial(this, "COM5", 9600); 
+  
+  movimiento_a.x = 300;
+    movimiento_a.y = 200;
+     movimiento_a.velocidadX = 4;
+    movimiento_a.velocidadY = 0;
+    movimiento_a.gravedad = 0.5;
+    
+    movimiento_b.x = 300;
+    movimiento_b.y = 250;
+    movimiento_b.velocidadX = 4;
+    movimiento_b.velocidadY = 0;
+    movimiento_b.gravedad = 0.5;
+    
+  
   
   
 }
@@ -59,6 +97,35 @@ void draw(){
  int contes;  
  textSize(60);
  fill(0); 
+ 
+ 
+ 
+ //prueba
+
+ 
+ 
+ //fin
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
   
   switch(general.opcion){
     case 0:

@@ -32,6 +32,22 @@ void pregunta(){                                        //pregunta
  general.etapa=general.etapa+1;
   
   general.estado=4;
+  //reinicio de la posicion de los numeros
+  movimiento_a.x = 300;
+    movimiento_a.y = 200;
+     movimiento_a.velocidadX = 4;
+    movimiento_a.velocidadY = 0;
+    
+    movimiento_b.x = 300;
+    movimiento_b.y = 250;
+    movimiento_b.velocidadX = 4+(general.etapa/7)*2;
+    movimiento_b.velocidadY = 0;
+    
+    
+    
+  
+  
+  
   
 }
 
@@ -149,8 +165,61 @@ void mostrar(float contes){    //muestra los resultados
    
    text("pregunta:",20,60);
    text(general.etapa,270,60);
-    text(int(general.a),300,200);
-    text(int(general.b),300,250);
+   
+   
+   
+   if(general.etapa%7==0){//cada 7 preguntas
+   //movimiento de a
+    movimiento_a.velocidadY += movimiento_a.gravedad;
+
+  // Actualizamos posición
+  movimiento_a.x += movimiento_a.velocidadX;
+  movimiento_a.y +=   movimiento_a.velocidadY;
+
+  // Rebote contra el suelo
+  if (  movimiento_a.y > 460) {
+      movimiento_a.y = 460;
+      movimiento_a.velocidadY =   -movimiento_a.velocidadY * 0.9;
+  }
+
+  // Rebote contra las paredes
+  if (  movimiento_a.x > 980 ||   movimiento_a.x < 0) {
+      movimiento_a.velocidadX = -movimiento_a.velocidadX;
+  }
+
+  
+  
+    //movimiento de b
+    movimiento_b.velocidadY += movimiento_b.gravedad;
+
+  // Actualizamos posición
+  movimiento_b.x += movimiento_b.velocidadX;
+  movimiento_b.y +=   movimiento_b.velocidadY;
+
+  // Rebote contra el suelo
+  if (  movimiento_b.y > 460) {
+      movimiento_b.y = 460;
+      movimiento_b.velocidadY =   -movimiento_b.velocidadY * 0.9;
+  }
+
+  // Rebote contra las paredes
+  if (  movimiento_b.x > 980 ||   movimiento_b.x < 0) {
+      movimiento_b.velocidadX = -movimiento_b.velocidadX;
+  }
+   }
+  fill(0);
+  
+  
+  
+  
+  text(int(general.a),   movimiento_a.x,   movimiento_a.y);
+  text(int(general.b),   movimiento_b.x,   movimiento_b.y);
+    
+    
+    
+    
+    
+   
     if(general.seccion==2){
      text("+",260,250); 
     }

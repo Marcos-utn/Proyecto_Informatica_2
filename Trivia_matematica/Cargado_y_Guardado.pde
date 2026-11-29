@@ -31,7 +31,7 @@ historial cargar(){
       
       b=racha.readLine();
        res=racha.readLine();
-    start = crearnodo_nuevo_inicio(int(a),int(b),float(res),start);  
+    start = crearnodo_nuevo_final(int(a),int(b),float(res),start);  
     
   }
   racha.close();
