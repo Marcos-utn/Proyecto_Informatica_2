@@ -1,4 +1,4 @@
-historial crearnodo_nuevo_inicio(int a,int b,float result,historial comienzo){
+historial crearnodo_nuevo_inicio(int a,int b,float result,historial comienzo){//crea la lista poniendo el nodo creado al inicio
   historial nuevo =new historial();
  
   nuevo.valor_1=a;
@@ -18,7 +18,7 @@ return(comienzo);
 }
 
 
-historial crearnodo_nuevo_final(int a,int b,float result,historial comienzo){
+historial crearnodo_nuevo_final(int a,int b,float result,historial comienzo){//crea la lista poniendo el nodo creado al final
   historial nuevo =new historial();
  historial temp =new historial();
  temp=comienzo;

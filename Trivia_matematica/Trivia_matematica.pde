@@ -18,7 +18,7 @@ class historial{
 
 }
 
-  historial inicio = null;
+  
 
 class gene{
  
@@ -28,7 +28,9 @@ class gene{
     int a,b;
     
 }
-class movi{
+
+
+class movi{ //metodo numerico
   
   float x;
 float y;
@@ -37,15 +39,38 @@ float velocidadX;
 float velocidadY;
 
 float gravedad;
-  
+
+void mover(){//incremento en la velocidad
+//movimiento de a
+    velocidadY += gravedad;
+
+  // Actualizamos posición
+  x += velocidadX;
+  y += velocidadY;
 }
+void choque(float decremento){// inversion de la velocidad con el choque
+// Rebote contra el suelo
+  if (  y > 460) {
+      y = 460;
+      velocidadY =   -velocidadY * decremento;
+  }
+
+  // Rebote contra las paredes
+  if (  x > 980 ||   x < 0) {
+      velocidadX = -velocidadX;
+  }
+}
+}
+
+
+
 //declaracion global
+    historial inicio = null;
     gene general = new gene();
     movi movimiento_a = new movi(); 
     movi movimiento_b = new movi();
     
     
-//declaracion de funciones
 
 
 //Variables extras

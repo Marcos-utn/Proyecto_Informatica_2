@@ -1,5 +1,5 @@
 import java.io.*;
-void historico_preguntas(){
+void historico_preguntas(){// guarda cada pregunta hecha en un archivo
   
 try {
 

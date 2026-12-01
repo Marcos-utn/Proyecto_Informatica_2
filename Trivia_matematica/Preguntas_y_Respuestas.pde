@@ -1,4 +1,4 @@
-void pregunta(){                                        //pregunta
+void pregunta(){                                        //eligue la operacion y dificultad de la pregunta
   
   
   
@@ -52,7 +52,7 @@ void pregunta(){                                        //pregunta
 }
 
 
-void Respuesta(int contes){          //respuesta
+void Respuesta(int contes){          //permite mostrar la pregunta y escribir la respuesta
      
     
     
@@ -98,7 +98,7 @@ else if(contes==11){
 
 
 
-void espera(){
+void espera(){//punto intermedio entre pregunta y respuesta
    int contes=0;
   
    text("correcto",20,60);
@@ -146,43 +146,16 @@ void mostrar(float contes){    //muestra los resultados
    
    
    if(general.etapa%7==0){//cada 7 preguntas
-   //movimiento de a
-    movimiento_a.velocidadY += movimiento_a.gravedad;
-
-  // Actualizamos posición
-  movimiento_a.x += movimiento_a.velocidadX;
-  movimiento_a.y +=   movimiento_a.velocidadY;
-
-  // Rebote contra el suelo
-  if (  movimiento_a.y > 460) {
-      movimiento_a.y = 460;
-      movimiento_a.velocidadY =   -movimiento_a.velocidadY * 0.9;
-  }
-
-  // Rebote contra las paredes
-  if (  movimiento_a.x > 980 ||   movimiento_a.x < 0) {
-      movimiento_a.velocidadX = -movimiento_a.velocidadX;
-  }
+   
+   movimiento_a.mover();
+   
+   movimiento_a.choque(0.8);
 
   
-  
-    //movimiento de b
-    movimiento_b.velocidadY += movimiento_b.gravedad;
-
-  // Actualizamos posición
-  movimiento_b.x += movimiento_b.velocidadX;
-  movimiento_b.y +=   movimiento_b.velocidadY;
-
-  // Rebote contra el suelo
-  if (  movimiento_b.y > 460) {
-      movimiento_b.y = 460;
-      movimiento_b.velocidadY =   -movimiento_b.velocidadY * 0.9;
-  }
-
-  // Rebote contra las paredes
-  if (  movimiento_b.x > 980 ||   movimiento_b.x < 0) {
-      movimiento_b.velocidadX = -movimiento_b.velocidadX;
-  }
+     movimiento_b.mover();
+   
+   movimiento_b.choque(0.9);
+   
    }
   fill(0);
   
