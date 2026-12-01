@@ -71,9 +71,41 @@ void loop()
     fila=0;
   }
 
+  recibimiento();
+  
+  leds();
+  
+}
 
-  if (Serial.available() > 0) {
+int lectura(int fila){ //lee el teclado y regresa un numero
+ 	int dato=0;
+  
+  digitalWrite(general.pin_ida+fila,LOW);
+  if(digitalRead(general.pin_vuelta)==LOW){
+   dato=(3*fila)+1; 
+  }
+  else if(digitalRead(general.pin_vuelta+1)==LOW){
+   dato=(3*fila)+2; 
+  }
+  
+  else if(digitalRead(general.pin_vuelta+2)==LOW){
+   dato=(3*fila)+3; 
+  }
+  
+  else if(digitalRead(general.pin_vuelta+3)==LOW){
+   dato=(fila)+13; 
+  }
+digitalWrite(general.pin_ida+fila,HIGH);
+  
+  return(dato);
+}
 
+void recibimiento(){ //recibe lo que se envie dede prosessing, reinicia los leds y cambia el estado
+
+int datopro=0;
+
+if (Serial.available() > 0) {
+  
     datopro = Serial.read();
   digitalWrite(10,LOW);
   digitalWrite(11,LOW);
@@ -94,8 +126,12 @@ void loop()
     estado=4;
     
   }
-  
-  if(estado==1){
+
+
+}
+void leds(){ //cambia los leds dependiendo del estado actual
+
+if(estado==1){
     digitalWrite(10,HIGH);
   digitalWrite(11,HIGH);
   digitalWrite(12,HIGH);
@@ -145,29 +181,6 @@ void loop()
     }
   actual=24;
   }
-}
 
-int lectura(int fila){
- 	int dato=0;
-  
-  digitalWrite(general.pin_ida+fila,LOW);
-  if(digitalRead(general.pin_vuelta)==LOW){
-   dato=(3*fila)+1; 
-  }
-  else if(digitalRead(general.pin_vuelta+1)==LOW){
-   dato=(3*fila)+2; 
-  }
-  
-  else if(digitalRead(general.pin_vuelta+2)==LOW){
-   dato=(3*fila)+3; 
-  }
-  
-  else if(digitalRead(general.pin_vuelta+3)==LOW){
-   dato=(fila)+13; 
-  }
-digitalWrite(general.pin_ida+fila,HIGH);
-  
-  return(dato);
-}
 
-  
+}
