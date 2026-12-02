@@ -32,6 +32,8 @@ void pregunta(){                                        //eligue la operacion y 
  general.etapa=general.etapa+1;
   
   general.estado=4;
+  
+  
   //reinicio de la posicion de los numeros
   movimiento_a.x = 300;
     movimiento_a.y = 200;
@@ -120,6 +122,7 @@ void espera(){//punto intermedio entre pregunta y respuesta
        
        
        guardar(general.etapa,inicio);
+       
        general.opcion=0;
        general.estado=1;
        general.etapa=0;

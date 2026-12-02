@@ -25,7 +25,9 @@ historial cargar(){//carga la lista de preguntas de la partida actual
   String a,b,res;
   
   racha = createReader(nombreracha);
+  if(racha!=null){
   try{ 
+    
     general.etapa=int(racha.readLine());
     while ((a=racha.readLine())!=null){
       
@@ -39,9 +41,11 @@ historial cargar(){//carga la lista de preguntas de la partida actual
   catch (IOException e) {
 
     println("Error al leer el archivo");
-
+    
   }
-  
-  
+  }else{
+  general.opcion=0;
+  general.error=1;
+}
   return(start);
 }

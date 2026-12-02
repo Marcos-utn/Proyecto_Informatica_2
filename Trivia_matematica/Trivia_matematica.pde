@@ -26,7 +26,7 @@ class gene{
    int precontes[] = new int[3];
    float res,contescomple=0;  
     int a,b;
-    
+    int error=0;
 }
 
 
@@ -97,16 +97,10 @@ void setup(){
   
    puerto = new processing.serial.Serial(this, "COM5", 9600); 
   
-  movimiento_a.x = 300;
-    movimiento_a.y = 200;
-     movimiento_a.velocidadX = 4;
-    movimiento_a.velocidadY = 0;
+
     movimiento_a.gravedad = 0.5;
     
-    movimiento_b.x = 300;
-    movimiento_b.y = 250;
-    movimiento_b.velocidadX = 4;
-    movimiento_b.velocidadY = 0;
+
     movimiento_b.gravedad = 0.5;
     
   
@@ -141,8 +135,10 @@ void draw(){
     general.opcion=recibimiento();
     
       envio(21);
-  
+    if(general.error==1){
     
+      text("no se encontro archivo racha.txt",20,300);
+    }
     break;
     
     case 1:    //juego
@@ -152,7 +148,7 @@ void draw(){
         case 1:
         general.contescomple=0;
         pregunta();
- 
+       general.error=0;
   
         break;
   
@@ -189,12 +185,14 @@ void draw(){
 
   }
   break;    //fin del juego
-  case 2:
+  case 2:  //cargado
   
   
-  inicio=cargar();
+  
   general.opcion=1;
   general.estado=1;
+  general.error=0;
+  inicio=cargar();
   
   
   
@@ -203,6 +201,7 @@ void draw(){
   case 3:
    mostrar_historico();
    envio(24);
+   general.error=0;
   break;
   default:
   general.opcion=0;
